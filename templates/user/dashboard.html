@@ -1,0 +1,119 @@
+{% extends 'components/base.html' %}
+{% block title %}Dashboard - Trendy Threads{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="avatar bg-warning rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:80px;height:80px;">
+                        <i class="bi bi-person-fill fs-2 text-dark"></i>
+                    </div>
+                    <h5 class="fw-bold mb-0">{{ current_user.username }}</h5>
+                    <p class="text-muted small">{{ current_user.email }}</p>
+                </div>
+                <div class="list-group list-group-flush rounded-bottom">
+                    <a href="{{ url_for('user_dashboard') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'user_dashboard' %}active bg-warning text-dark border-warning{% endif %}">
+                        <i class="bi bi-grid me-2"></i>Dashboard
+                    </a>
+                    <a href="{{ url_for('profile') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'profile' %}active bg-warning text-dark border-warning{% endif %}">
+                        <i class="bi bi-person me-2"></i>Profile
+                    </a>
+                    <a href="{{ url_for('products') }}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-shop me-2"></i>Shop
+                    </a>
+                    <a href="{{ url_for('cart') }}" class="list-group-item list-group-item-action">
+                        <i class="bi bi-cart me-2"></i>Cart
+                    </a>
+                    <a href="{{ url_for('orders') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'orders' %}active bg-warning text-dark border-warning{% endif %}">
+                        <i class="bi bi-bag-check me-2"></i>My Orders
+                    </a>
+                    <a href="{{ url_for('logout') }}" class="list-group-item list-group-item-action text-danger">
+                        <i class="bi bi-box-arrow-right me-2"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold mb-0">Welcome back, <span class="text-warning">{{ current_user.username }}</span>!</h4>
+                <a href="{{ url_for('products') }}" class="btn btn-warning btn-sm"><i class="bi bi-shop me-1"></i>Shop Now</a>
+            </div>
+
+            <!-- Stats -->
+            <div class="row g-3 mb-4">
+                <div class="col-sm-4">
+                    <div class="card border-0 shadow-sm text-center p-3">
+                        <i class="bi bi-bag-check text-warning fs-2 mb-2"></i>
+                        <h4 class="fw-bold mb-0">{{ orders|length }}</h4>
+                        <small class="text-muted">Total Orders</small>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="card border-0 shadow-sm text-center p-3">
+                        <i class="bi bi-cart text-warning fs-2 mb-2"></i>
+                        <h4 class="fw-bold mb-0">{{ session.get('cart', {})|length }}</h4>
+                        <small class="text-muted">Cart Items</small>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="card border-0 shadow-sm text-center p-3">
+                        <i class="bi bi-check-circle text-success fs-2 mb-2"></i>
+                        <h4 class="fw-bold mb-0">{{ orders|selectattr('status', 'equalto', 'delivered')|list|length }}</h4>
+                        <small class="text-muted">Delivered</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center py-3">
+                    <h5 class="fw-bold mb-0">Recent Orders</h5>
+                    <a href="{{ url_for('orders') }}" class="btn btn-outline-warning btn-sm">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    {% if orders %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in orders %}
+                                <tr>
+                                    <td><strong>#{{ order.id }}</strong></td>
+                                    <td>{{ order.created_at.strftime('%b %d, %Y') }}</td>
+                                    <td><strong>${{ "%.2f"|format(order.total_amount) }}</strong></td>
+                                    <td>
+                                        <span class="badge bg-{% if order.status == 'paid' %}success{% elif order.status == 'pending' %}warning text-dark{% elif order.status == 'shipped' %}info{% elif order.status == 'delivered' %}primary{% else %}danger{% endif %}">
+                                            {{ order.status|title }}
+                                        </span>
+                                    </td>
+                                    <td><a href="{{ url_for('order_detail', order_id=order.id) }}" class="btn btn-sm btn-outline-secondary">View</a></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-bag-x text-muted" style="font-size:3rem;"></i>
+                        <p class="text-muted mt-2">No orders yet.</p>
+                        <a href="{{ url_for('products') }}" class="btn btn-warning">Start Shopping</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

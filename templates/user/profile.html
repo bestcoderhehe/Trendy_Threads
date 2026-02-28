@@ -1,0 +1,80 @@
+{% extends 'components/base.html' %}
+{% block title %}Profile - Trendy Threads{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+            {% include 'user/sidebar.html' %}
+        </div>
+        <div class="col-lg-9">
+            <h4 class="fw-bold mb-4">My <span class="text-warning">Profile</span></h4>
+            <div class="row g-4">
+                <!-- Update Profile -->
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-white border-bottom py-3">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-person-gear text-warning me-2"></i>Update Profile</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <form method="post">
+                                <input type="hidden" name="action" value="update_profile">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Username</label>
+                                    <input type="text" class="form-control" name="username" value="{{ current_user.username }}" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Email</label>
+                                    <input type="email" class="form-control" name="email" value="{{ current_user.email }}" required>
+                                </div>
+                                <button type="submit" class="btn btn-warning w-100 fw-semibold">
+                                    <i class="bi bi-save me-2"></i>Save Changes
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <!-- Change Password -->
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-white border-bottom py-3">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-shield-lock text-warning me-2"></i>Change Password</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <form method="post" id="pwdForm">
+                                <input type="hidden" name="action" value="change_password">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Current Password</label>
+                                    <input type="password" class="form-control" name="old_password" required placeholder="Current password">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">New Password</label>
+                                    <input type="password" class="form-control" name="new_password" id="newPwd" required placeholder="New password" minlength="6">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Confirm New Password</label>
+                                    <input type="password" class="form-control" name="confirm_password" id="confirmPwd" required placeholder="Confirm new password">
+                                </div>
+                                <button type="submit" class="btn btn-dark w-100 fw-semibold">
+                                    <i class="bi bi-key me-2"></i>Update Password
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Account Info -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-body p-4">
+                    <h6 class="fw-bold mb-3 text-muted">Account Information</h6>
+                    <div class="row">
+                        <div class="col-sm-4"><small class="text-muted">Member Since</small><p class="fw-semibold mb-0">{{ current_user.created_at.strftime('%B %d, %Y') }}</p></div>
+                        <div class="col-sm-4"><small class="text-muted">Account Type</small><p class="fw-semibold mb-0">{% if current_user.is_admin %}<span class="badge bg-danger">Admin</span>{% else %}<span class="badge bg-secondary">Customer</span>{% endif %}</p></div>
+                        <div class="col-sm-4"><small class="text-muted">User ID</small><p class="fw-semibold mb-0">#{{ current_user.id }}</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

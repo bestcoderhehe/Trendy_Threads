@@ -1,0 +1,136 @@
+{% extends 'components/base.html' %}
+{% block title %}Shop - Trendy Threads{% endblock %}
+{% block content %}
+<div class="page-header py-4 bg-dark text-white">
+    <div class="container">
+        <h2 class="fw-bold mb-0">Our <span class="text-warning">Collection</span></h2>
+        <small class="text-muted">Showing {{ products.total }} products</small>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="row g-4">
+        <!-- Filters Sidebar -->
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm sticky-top" style="top:80px;">
+                <div class="card-header bg-dark text-white py-3">
+                    <h6 class="mb-0 fw-bold"><i class="bi bi-funnel me-2"></i>Filters</h6>
+                </div>
+                <div class="card-body">
+                    <!-- Search -->
+                    <form action="{{ url_for('products') }}" method="get" class="mb-3">
+                        <label class="form-label fw-semibold small">Search</label>
+                        <div class="input-group input-group-sm">
+                            <input type="text" class="form-control" name="search" placeholder="Product name..." value="{{ search }}">
+                            <button class="btn btn-warning" type="submit"><i class="bi bi-search"></i></button>
+                        </div>
+                        {% if category_id %}<input type="hidden" name="category" value="{{ category_id }}">{% endif %}
+                    </form>
+                    <!-- Categories -->
+                    <label class="form-label fw-semibold small">Categories</label>
+                    <div class="list-group list-group-flush">
+                        <a href="{{ url_for('products', search=search) }}" class="list-group-item list-group-item-action small py-2 {% if not category_id %}active bg-warning text-dark border-warning{% endif %}">
+                            All Categories
+                        </a>
+                        {% for cat in categories %}
+                        <a href="{{ url_for('products', category=cat.id, search=search) }}" class="list-group-item list-group-item-action small py-2 d-flex justify-content-between {% if category_id == cat.id %}active bg-warning text-dark border-warning{% endif %}">
+                            {{ cat.name }}
+                            <span class="badge bg-secondary">{{ cat.products|length }}</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="col-lg-9">
+            {% if search %}
+            <div class="alert alert-warning alert-dismissible">
+                <i class="bi bi-search me-2"></i>Results for: <strong>"{{ search }}"</strong>
+                <a href="{{ url_for('products') }}" class="btn btn-sm btn-outline-dark ms-2">Clear</a>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endif %}
+
+            {% if products.items %}
+            <div class="row g-4">
+                {% for product in products.items %}
+                <div class="col-6 col-md-4 col-xl-3">
+                    <div class="product-card card h-100 border-0 shadow-sm">
+                        <div class="product-img-wrap overflow-hidden" style="height:200px;">
+                            {% if product.image %}
+                            <img src="{{ url_for('static', filename=product.image) }}" class="card-img-top product-img h-100 w-100 object-fit-cover" alt="{{ product.name }}">
+                            {% else %}
+                            <div class="h-100 d-flex align-items-center justify-content-center bg-light">
+                                <i class="bi bi-image text-muted fs-1"></i>
+                            </div>
+                            {% endif %}
+                            <div class="product-overlay">
+                                <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-sm btn-warning">
+                                    <i class="bi bi-eye me-1"></i>View
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-body p-3">
+                            <small class="text-warning fw-semibold">{{ product.category.name }}</small>
+                            <h6 class="card-title fw-bold mt-1 mb-1" style="font-size:0.9rem;">{{ product.name }}</h6>
+                            <div class="d-flex align-items-center justify-content-between mt-2">
+                                <span class="fw-bold text-dark">${{ "%.2f"|format(product.price) }}</span>
+                                <span class="badge bg-{% if product.stock > 10 %}success{% elif product.stock > 0 %}warning text-dark{% else %}danger{% endif %} small">
+                                    {% if product.stock > 0 %}In Stock{% else %}Out{% endif %}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 pb-3 px-3">
+                            <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post">
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="btn btn-warning btn-sm w-100 fw-semibold" {% if product.stock == 0 %}disabled{% endif %}>
+                                    <i class="bi bi-cart-plus me-1"></i>Add to Cart
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Pagination -->
+            {% if products.pages > 1 %}
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item {% if not products.has_prev %}disabled{% endif %}">
+                        <a class="page-link" href="{{ url_for('products', page=products.prev_num, category=category_id, search=search) }}">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+                    {% for p in products.iter_pages() %}
+                        {% if p %}
+                        <li class="page-item {% if p == products.page %}active{% endif %}">
+                            <a class="page-link {% if p == products.page %}bg-warning border-warning text-dark{% endif %}"
+                               href="{{ url_for('products', page=p, category=category_id, search=search) }}">{{ p }}</a>
+                        </li>
+                        {% else %}
+                        <li class="page-item disabled"><span class="page-link">…</span></li>
+                        {% endif %}
+                    {% endfor %}
+                    <li class="page-item {% if not products.has_next %}disabled{% endif %}">
+                        <a class="page-link" href="{{ url_for('products', page=products.next_num, category=category_id, search=search) }}">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            {% endif %}
+
+            {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-search text-muted" style="font-size:4rem;"></i>
+                <h5 class="mt-3 text-muted">No products found</h5>
+                <a href="{{ url_for('products') }}" class="btn btn-warning mt-2">View All</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

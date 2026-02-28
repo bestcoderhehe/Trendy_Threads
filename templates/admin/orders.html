@@ -1,0 +1,52 @@
+{% extends 'admin/base.html' %}
+{% block title %}Orders - Admin{% endblock %}
+{% block topbar_title %}Orders{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0">Manage <span class="text-warning">Orders</span></h4>
+    <span class="badge bg-warning text-dark fs-6">{{ orders|length }} Total</span>
+</div>
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Order #</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Items</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td><strong>#{{ order.id }}</strong></td>
+                        <td>{{ order.customer.username }}<br><small class="text-muted">{{ order.customer.email }}</small></td>
+                        <td>{{ order.created_at.strftime('%b %d, %Y') }}</td>
+                        <td>{{ order.items|length }}</td>
+                        <td><strong>${{ "%.2f"|format(order.total_amount) }}</strong></td>
+                        <td>
+                            <span class="badge bg-{% if order.status == 'paid' %}success{% elif order.status == 'pending' %}warning text-dark{% elif order.status == 'shipped' %}info{% elif order.status == 'delivered' %}primary{% else %}danger{% endif %}">
+                                {{ order.status|title }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <a href="{{ url_for('admin_order_detail', order_id=order.id) }}" class="btn btn-sm btn-outline-warning"><i class="bi bi-eye"></i></a>
+                                <form action="{{ url_for('admin_delete_order', order_id=order.id) }}" method="post" onsubmit="return confirm('Delete order #{{ order.id }}?')">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

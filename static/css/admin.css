@@ -1,0 +1,87 @@
+/* ==========================================
+   TRENDY THREADS - ADMIN STYLESHEET
+   ========================================== */
+
+:root {
+    --sidebar-width: 250px;
+    --sidebar-bg: #1a1a2e;
+    --sidebar-hover: rgba(255,193,7,0.15);
+    --sidebar-active: rgba(255,193,7,0.2);
+    --topbar-height: 56px;
+}
+
+* { box-sizing: border-box; }
+body.admin-body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+}
+
+/* ── Sidebar ── */
+.admin-sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    background: var(--sidebar-bg);
+    position: sticky; top: 0;
+    overflow-y: auto;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+.admin-sidebar.collapsed { width: 60px; }
+
+.sidebar-link {
+    color: rgba(255,255,255,0.75) !important;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.6rem 1rem !important;
+    border-radius: 8px !important;
+    transition: all 0.25s ease;
+    display: flex; align-items: center;
+    text-decoration: none;
+}
+.sidebar-link:hover {
+    background: var(--sidebar-hover) !important;
+    color: #FFC107 !important;
+}
+.sidebar-link.active {
+    background: var(--sidebar-active) !important;
+    color: #FFC107 !important;
+    font-weight: 600;
+}
+
+/* ── Main Content ── */
+.admin-content {
+    min-height: 100vh;
+    min-width: 0;
+}
+.admin-topbar {
+    height: var(--topbar-height);
+    position: sticky; top: 0; z-index: 100;
+}
+
+/* ── Stat Cards ── */
+.stat-card {
+    border-radius: 12px !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12) !important;
+}
+.stat-icon { width: 60px; height: 60px; flex-shrink: 0; }
+
+/* ── Tables ── */
+.table th { font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.table td { font-size: 0.88rem; vertical-align: middle; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .admin-sidebar { position: fixed; z-index: 1000; transform: translateX(-100%); }
+    .admin-sidebar.show { transform: translateX(0); }
+    .admin-content { margin-left: 0 !important; }
+}
+
+/* ── Scrollbar ── */
+.admin-sidebar::-webkit-scrollbar { width: 4px; }
+.admin-sidebar::-webkit-scrollbar-track { background: transparent; }
+.admin-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 2px; }

@@ -1,0 +1,59 @@
+{% extends 'components/base.html' %}
+{% block title %}My Orders - Trendy Threads{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-3">{% include 'user/sidebar.html' %}</div>
+        <div class="col-lg-9">
+            <h4 class="fw-bold mb-4">My <span class="text-warning">Orders</span></h4>
+            {% if orders %}
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Order #</th>
+                                    <th>Date</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in orders %}
+                                <tr>
+                                    <td><strong>#{{ order.id }}</strong></td>
+                                    <td>{{ order.created_at.strftime('%b %d, %Y') }}</td>
+                                    <td>{{ order.items|length }} item(s)</td>
+                                    <td><strong>${{ "%.2f"|format(order.total_amount) }}</strong></td>
+                                    <td>
+                                        <span class="badge bg-{% if order.status == 'paid' %}success{% elif order.status == 'pending' %}warning text-dark{% elif order.status == 'shipped' %}info{% elif order.status == 'delivered' %}primary{% else %}danger{% endif %}">
+                                            {{ order.status|title }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('order_detail', order_id=order.id) }}" class="btn btn-sm btn-outline-warning">
+                                            <i class="bi bi-eye me-1"></i>Details
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-5 card border-0 shadow-sm">
+                <i class="bi bi-bag-x text-muted" style="font-size:4rem;"></i>
+                <h5 class="mt-3">No orders yet</h5>
+                <p class="text-muted">You haven't placed any orders yet.</p>
+                <a href="{{ url_for('products') }}" class="btn btn-warning mx-auto px-4">Start Shopping</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

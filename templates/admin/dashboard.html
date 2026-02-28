@@ -1,0 +1,138 @@
+{% extends 'admin/base.html' %}
+{% block title %}Admin Dashboard - Trendy Threads{% endblock %}
+{% block topbar_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="mb-4">
+    <h4 class="fw-bold mb-1">Admin <span class="text-warning">Dashboard</span></h4>
+    <p class="text-muted mb-0">Welcome back, {{ current_user.username }}!</p>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card border-0 shadow-sm">
+            <div class="card-body d-flex align-items-center p-4">
+                <div class="stat-icon bg-primary bg-opacity-10 rounded-3 p-3 me-3">
+                    <i class="bi bi-people text-primary fs-3"></i>
+                </div>
+                <div>
+                    <h2 class="fw-bold mb-0">{{ total_users }}</h2>
+                    <p class="text-muted mb-0 small">Total Users</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card border-0 shadow-sm">
+            <div class="card-body d-flex align-items-center p-4">
+                <div class="stat-icon bg-warning bg-opacity-10 rounded-3 p-3 me-3">
+                    <i class="bi bi-bag-check text-warning fs-3"></i>
+                </div>
+                <div>
+                    <h2 class="fw-bold mb-0">{{ total_orders }}</h2>
+                    <p class="text-muted mb-0 small">Total Orders</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card border-0 shadow-sm">
+            <div class="card-body d-flex align-items-center p-4">
+                <div class="stat-icon bg-success bg-opacity-10 rounded-3 p-3 me-3">
+                    <i class="bi bi-box-seam text-success fs-3"></i>
+                </div>
+                <div>
+                    <h2 class="fw-bold mb-0">{{ total_products }}</h2>
+                    <p class="text-muted mb-0 small">Products</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card card border-0 shadow-sm">
+            <div class="card-body d-flex align-items-center p-4">
+                <div class="stat-icon bg-danger bg-opacity-10 rounded-3 p-3 me-3">
+                    <i class="bi bi-currency-dollar text-danger fs-3"></i>
+                </div>
+                <div>
+                    <h2 class="fw-bold mb-0">${{ "%.0f"|format(revenue) }}</h2>
+                    <p class="text-muted mb-0 small">Revenue</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-3 mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3">Quick Actions</h5>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="{{ url_for('admin_add_product') }}" class="btn btn-warning btn-sm fw-semibold">
+                        <i class="bi bi-plus-circle me-1"></i>Add Product
+                    </a>
+                    <a href="{{ url_for('admin_add_category') }}" class="btn btn-outline-secondary btn-sm fw-semibold">
+                        <i class="bi bi-tag me-1"></i>Add Category
+                    </a>
+                    <a href="{{ url_for('admin_orders') }}" class="btn btn-outline-secondary btn-sm fw-semibold">
+                        <i class="bi bi-bag-check me-1"></i>View Orders
+                    </a>
+                    <a href="{{ url_for('admin_users') }}" class="btn btn-outline-secondary btn-sm fw-semibold">
+                        <i class="bi bi-people me-1"></i>Manage Users
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Orders Table -->
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center py-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-clock-history text-warning me-2"></i>Recent Orders</h5>
+        <a href="{{ url_for('admin_orders') }}" class="btn btn-outline-warning btn-sm">View All</a>
+    </div>
+    <div class="card-body p-0">
+        {% if recent_orders %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Order #</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in recent_orders %}
+                    <tr>
+                        <td><strong>#{{ order.id }}</strong></td>
+                        <td>{{ order.customer.username }}</td>
+                        <td>{{ order.created_at.strftime('%b %d, %Y') }}</td>
+                        <td><strong>${{ "%.2f"|format(order.total_amount) }}</strong></td>
+                        <td>
+                            <span class="badge bg-{% if order.status == 'paid' %}success{% elif order.status == 'pending' %}warning text-dark{% elif order.status == 'shipped' %}info{% elif order.status == 'delivered' %}primary{% else %}danger{% endif %}">
+                                {{ order.status|title }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('admin_order_detail', order_id=order.id) }}" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-4 text-muted">No orders yet.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

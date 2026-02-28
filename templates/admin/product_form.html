@@ -1,0 +1,92 @@
+{% extends 'admin/base.html' %}
+{% block title %}{% if product %}Edit{% else %}Add{% endif %} Product - Admin{% endblock %}
+{% block topbar_title %}{% if product %}Edit{% else %}Add{% endif %} Product{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0">{% if product %}Edit <span class="text-warning">{{ product.name }}</span>{% else %}Add New <span class="text-warning">Product</span>{% endif %}</h4>
+    <a href="{{ url_for('admin_products') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Back
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <form method="post" enctype="multipart/form-data">
+            <div class="row g-4">
+                <div class="col-md-8">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Product Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" name="name" required value="{{ product.name if product else '' }}" placeholder="Enter product name">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Description</label>
+                        <textarea class="form-control" name="description" rows="4" placeholder="Product description...">{{ product.description if product else '' }}</textarea>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Price ($) <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" name="price" step="0.01" min="0" required value="{{ product.price if product else '' }}" placeholder="0.00">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Stock <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" name="stock" min="0" required value="{{ product.stock if product else '' }}" placeholder="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+                            <select class="form-select" name="category_id" required>
+                                <option value="">Select category</option>
+                                {% for cat in categories %}
+                                <option value="{{ cat.id }}" {% if product and product.category_id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Product Image</label>
+                    <div class="image-upload-area border-2 border-dashed rounded-3 p-4 text-center" id="imageArea">
+                        {% if product and product.image %}
+                        <img src="{{ url_for('static', filename=product.image) }}" id="imagePreview" class="img-fluid rounded mb-2" style="max-height:200px;">
+                        {% else %}
+                        <img id="imagePreview" class="img-fluid rounded mb-2 d-none" style="max-height:200px;">
+                        <i class="bi bi-cloud-upload text-muted" style="font-size:3rem;" id="uploadIcon"></i>
+                        <p class="text-muted small mt-2" id="uploadText">Click or drag image here<br>JPG, PNG, GIF up to 5MB</p>
+                        {% endif %}
+                        <input type="file" class="form-control mt-2" name="image" id="imageInput" accept="image/*">
+                    </div>
+                    <div class="form-text">Leave empty to keep current image.</div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-warning px-5 fw-semibold">
+                    <i class="bi bi-{% if product %}save{% else %}plus-circle{% endif %} me-2"></i>
+                    {% if product %}Update Product{% else %}Add Product{% endif %}
+                </button>
+                <a href="{{ url_for('admin_products') }}" class="btn btn-outline-secondary px-4">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.getElementById('imageInput').addEventListener('change', function() {
+    const file = this.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = e => {
+            const preview = document.getElementById('imagePreview');
+            preview.src = e.target.result;
+            preview.classList.remove('d-none');
+            const icon = document.getElementById('uploadIcon');
+            const text = document.getElementById('uploadText');
+            if (icon) icon.classList.add('d-none');
+            if (text) text.classList.add('d-none');
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+{% endblock %}

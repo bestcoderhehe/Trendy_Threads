@@ -1,0 +1,398 @@
+{% extends 'components/base.html' %} {% block title %}Trendy Threads - Fashion
+That Defines You{% endblock %} {% block content %}
+
+<!-- ── HERO SECTION ── -->
+<section class="hero-section">
+  <div
+    id="heroCarousel"
+    class="carousel slide carousel-fade"
+    data-bs-ride="carousel"
+  >
+    <div class="carousel-indicators">
+      <button
+        type="button"
+        data-bs-target="#heroCarousel"
+        data-bs-slide-to="0"
+        class="active"
+      ></button>
+      <button
+        type="button"
+        data-bs-target="#heroCarousel"
+        data-bs-slide-to="1"
+      ></button>
+      <button
+        type="button"
+        data-bs-target="#heroCarousel"
+        data-bs-slide-to="2"
+      ></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active hero-slide hero-slide-1">
+        <div class="hero-overlay">
+          <div class="container h-100 d-flex align-items-center">
+            <div class="hero-content animate__animated animate__fadeInLeft">
+              <span class="badge bg-warning text-dark mb-3 px-3 py-2 fs-6"
+                >New Collection 2024</span
+              >
+              <h1 class="display-3 fw-bold text-white">
+                Style Meets<br /><span class="text-warning">Comfort</span>
+              </h1>
+              <p class="lead text-white-50 my-4">
+                Discover the latest trends in fashion.<br />Premium quality,
+                affordable prices.
+              </p>
+              <a
+                href="{{ url_for('products') }}"
+                class="btn btn-warning btn-lg px-5 me-3 fw-semibold"
+              >
+                <i class="bi bi-bag me-2"></i>Shop Now
+              </a>
+              <a
+                href="{{ url_for('about') }}"
+                class="btn btn-outline-light btn-lg px-4"
+                >Learn More</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item hero-slide hero-slide-2">
+        <div class="hero-overlay">
+          <div class="container h-100 d-flex align-items-center">
+            <div class="hero-content">
+              <span class="badge bg-warning text-dark mb-3 px-3 py-2 fs-6"
+                >Limited Offer</span
+              >
+              <h1 class="display-3 fw-bold text-white">
+                Up to <span class="text-warning">50% Off</span>
+              </h1>
+              <p class="lead text-white-50 my-4">
+                Don't miss our biggest sale of the year!<br />Trendy styles at
+                unbeatable prices.
+              </p>
+              <a
+                href="{{ url_for('products') }}"
+                class="btn btn-warning btn-lg px-5 fw-semibold"
+              >
+                <i class="bi bi-lightning me-2"></i>Grab the Deal
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item hero-slide hero-slide-3">
+        <div class="hero-overlay">
+          <div
+            class="container h-100 d-flex align-items-center justify-content-end"
+          >
+            <div class="hero-content text-end">
+              <span class="badge bg-warning text-dark mb-3 px-3 py-2 fs-6"
+                >Free Delivery</span
+              >
+              <h1 class="display-3 fw-bold text-white">
+                Shop &amp; Get<br /><span class="text-warning"
+                  >Free Delivery</span
+                >
+              </h1>
+              <p class="lead text-white-50 my-4">
+                On all orders above $50.<br />Fast, reliable delivery to your
+                doorstep.
+              </p>
+              <a
+                href="{{ url_for('register') }}"
+                class="btn btn-warning btn-lg px-5 fw-semibold"
+              >
+                <i class="bi bi-person-plus me-2"></i>Join Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button
+      class="carousel-control-prev"
+      type="button"
+      data-bs-target="#heroCarousel"
+      data-bs-slide="prev"
+    >
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button
+      class="carousel-control-next"
+      type="button"
+      data-bs-target="#heroCarousel"
+      data-bs-slide="next"
+    >
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</section>
+
+<!-- ── FEATURES BAR ── -->
+<section class="py-4 bg-warning">
+  <div class="container">
+    <div class="row text-center g-3">
+      <div class="col-6 col-md-3">
+        <i class="bi bi-truck fs-3 text-dark"></i>
+        <p class="mb-0 fw-semibold text-dark small">
+          Free Shipping<br /><small>Orders over $50</small>
+        </p>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="bi bi-arrow-repeat fs-3 text-dark"></i>
+        <p class="mb-0 fw-semibold text-dark small">
+          Easy Returns<br /><small>30-day policy</small>
+        </p>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="bi bi-shield-check fs-3 text-dark"></i>
+        <p class="mb-0 fw-semibold text-dark small">
+          Secure Payment<br /><small>100% protected</small>
+        </p>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="bi bi-headset fs-3 text-dark"></i>
+        <p class="mb-0 fw-semibold text-dark small">
+          24/7 Support<br /><small>Always here</small>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CATEGORIES SECTION ── -->
+<section class="py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <h2 class="fw-bold">
+        Shop by <span class="text-warning">Category</span>
+      </h2>
+      <p class="text-muted">Find exactly what you're looking for</p>
+    </div>
+    <div class="row g-4">
+      {% set cat_icons = {'Shirts': 'bi-person-arms-up', 'Jeans': 'bi-bag',
+      'Jackets': 'bi-wind', 'Hoodies': 'bi-cloud-snow', 'T-Shirts': 'bi-circle',
+      'Pants': 'bi-layers'} %} {% set cat_colors = ['#FF6B6B', '#4ECDC4',
+      '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD'] %} {% for category in
+      categories %}
+      <div class="col-6 col-md-4 col-lg-2">
+        <a
+          href="{{ url_for('products', category=category.id) }}"
+          class="text-decoration-none"
+        >
+          <div
+            class="category-card text-center p-4 rounded-3 h-100"
+            style="background: linear-gradient(135deg, {{ cat_colors[loop.index0 % cat_colors|length] }}22, {{ cat_colors[loop.index0 % cat_colors|length] }}44);"
+          >
+            <div
+              class="category-icon mb-3 rounded-circle mx-auto d-flex align-items-center justify-content-center"
+              style="width:70px;height:70px;background:{{ cat_colors[loop.index0 % cat_colors|length] }}33;"
+            >
+              <i
+                class="bi {{ cat_icons.get(category.name, 'bi-tag') }} fs-2"
+                style="color:{{ cat_colors[loop.index0 % cat_colors|length] }};"
+              ></i>
+            </div>
+            <h6 class="fw-bold text-dark mb-1">{{ category.name }}</h6>
+            <small class="text-muted"
+              >{{ category.products|length }} items</small
+            >
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURED PRODUCTS ── -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <h2 class="fw-bold">
+        Featured <span class="text-warning">Products</span>
+      </h2>
+      <p class="text-muted">Handpicked styles just for you</p>
+    </div>
+    <div class="row g-4">
+      {% for product in featured %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card card h-100 border-0 shadow-sm">
+          <div class="product-img-wrap overflow-hidden" style="height: 220px">
+            {% if product.image %}
+            <img
+              src="{{ url_for('static', filename=product.image) }}"
+              class="card-img-top product-img h-100 w-100 object-fit-cover"
+              alt="{{ product.name }}"
+            />
+            {% else %}
+            <div
+              class="h-100 d-flex align-items-center justify-content-center bg-light"
+            >
+              <i class="bi bi-image text-muted" style="font-size: 3rem"></i>
+            </div>
+            {% endif %}
+            <div class="product-overlay">
+              <a
+                href="{{ url_for('product_detail', product_id=product.id) }}"
+                class="btn btn-warning btn-sm"
+              >
+                <i class="bi bi-eye me-1"></i>Quick View
+              </a>
+            </div>
+          </div>
+          <div class="card-body">
+            <small class="text-warning fw-semibold"
+              >{{ product.category.name }}</small
+            >
+            <h6 class="card-title fw-bold mt-1 mb-2">{{ product.name }}</h6>
+            <div class="d-flex align-items-center justify-content-between">
+              <span class="fs-5 fw-bold text-dark"
+                >${{ "%.2f"|format(product.price) }}</span
+              >
+              <form
+                action="{{ url_for('add_to_cart', product_id=product.id) }}"
+                method="post"
+              >
+                <input type="hidden" name="quantity" value="1" />
+                <button type="submit" class="btn btn-warning btn-sm">
+                  <i class="bi bi-cart-plus"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5">
+      <a
+        href="{{ url_for('products') }}"
+        class="btn btn-warning btn-lg px-5 fw-semibold"
+      >
+        <i class="bi bi-grid me-2"></i>View All Products
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY US SECTION ── -->
+<section class="py-5" id="why-us">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <h2 class="fw-bold">Why Choose <span class="text-warning">Us?</span></h2>
+      <p class="text-muted">Here's what makes Trendy Threads special</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div
+          class="why-card text-center p-4 rounded-3 border-0 shadow-sm h-100"
+        >
+          <div
+            class="icon-wrap bg-warning rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+            style="width: 80px; height: 80px"
+          >
+            <i class="bi bi-gem fs-2 text-dark"></i>
+          </div>
+          <h5 class="fw-bold">Premium Quality</h5>
+          <p class="text-muted">
+            Every item is carefully sourced and quality-checked to ensure you
+            get the best.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div
+          class="why-card text-center p-4 rounded-3 border-0 shadow-sm h-100"
+        >
+          <div
+            class="icon-wrap bg-warning rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+            style="width: 80px; height: 80px"
+          >
+            <i class="bi bi-tag fs-2 text-dark"></i>
+          </div>
+          <h5 class="fw-bold">Best Prices</h5>
+          <p class="text-muted">
+            We offer competitive pricing with regular discounts and exclusive
+            member deals.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div
+          class="why-card text-center p-4 rounded-3 border-0 shadow-sm h-100"
+        >
+          <div
+            class="icon-wrap bg-warning rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center"
+            style="width: 80px; height: 80px"
+          >
+            <i class="bi bi-lightning fs-2 text-dark"></i>
+          </div>
+          <h5 class="fw-bold">Fast Delivery</h5>
+          <p class="text-muted">
+            Get your orders delivered quickly and reliably anywhere in the
+            country.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER SECTION ── -->
+<section class="py-5 bg-dark">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 text-center">
+        <h3 class="text-white fw-bold mb-2">Subscribe to Our Newsletter</h3>
+        <p class="text-muted mb-4">
+          Get the latest fashion updates, exclusive deals and more!
+        </p>
+        <form
+          class="d-flex gap-2 justify-content-center flex-wrap"
+          onsubmit="handleNewsletter(event)"
+        >
+          <input
+            type="email"
+            class="form-control"
+            style="max-width: 350px"
+            placeholder="Enter your email address"
+            required
+          />
+          <button type="submit" class="btn btn-warning fw-semibold px-4">
+            <i class="bi bi-send me-2"></i>Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Modal -->
+<div class="modal fade" id="newsletterModal" tabindex="-1">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content border-0">
+      <div class="modal-body text-center p-4">
+        <i class="bi bi-check-circle-fill text-success fs-1 mb-3 d-block"></i>
+        <h5 class="fw-bold">You're subscribed!</h5>
+        <p class="text-muted">Thank you for subscribing to our newsletter.</p>
+        <button
+          type="button"
+          class="btn btn-warning w-100"
+          data-bs-dismiss="modal"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %} {% block extra_js %}
+<script>
+  function handleNewsletter(e) {
+    e.preventDefault();
+    new bootstrap.Modal(document.getElementById("newsletterModal")).show();
+  }
+</script>
+{% endblock %}

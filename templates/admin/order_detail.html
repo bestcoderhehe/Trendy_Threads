@@ -1,0 +1,62 @@
+{% extends 'admin/base.html' %}
+{% block title %}Order #{{ order.id }} - Admin{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0">Order <span class="text-warning">#{{ order.id }}</span></h4>
+    <a href="{{ url_for('admin_orders') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Back</a>
+</div>
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white py-3 border-bottom"><h5 class="fw-bold mb-0">Order Items</h5></div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.items %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    {% if item.product.image %}<img src="{{ url_for('static', filename=item.product.image) }}" style="width:45px;height:45px;object-fit:cover;" class="rounded">{% endif %}
+                                    <span class="fw-bold">{{ item.product.name }}</span>
+                                </div>
+                            </td>
+                            <td>${{ "%.2f"|format(item.price) }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td><strong>${{ "%.2f"|format(item.price * item.quantity) }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot class="table-light">
+                        <tr><td colspan="3" class="text-end fw-bold">Total:</td><td><strong class="text-warning">${{ "%.2f"|format(order.total_amount) }}</strong></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3">Order Info</h5>
+                <p class="mb-1"><span class="text-muted">Customer:</span> <strong>{{ order.customer.username }}</strong></p>
+                <p class="mb-1"><span class="text-muted">Email:</span> {{ order.customer.email }}</p>
+                <p class="mb-1"><span class="text-muted">Date:</span> {{ order.created_at.strftime('%B %d, %Y') }}</p>
+                <p class="mb-3"><span class="text-muted">Amount:</span> <strong class="text-success">${{ "%.2f"|format(order.total_amount) }}</strong></p>
+                <form method="post">
+                    <label class="form-label fw-semibold small">Update Status</label>
+                    <div class="d-flex gap-2">
+                        <select class="form-select form-select-sm" name="status">
+                            {% for s in ['pending', 'paid', 'shipped', 'delivered', 'cancelled'] %}
+                            <option value="{{ s }}" {% if order.status == s %}selected{% endif %}>{{ s|title }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-warning btn-sm fw-semibold">Update</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

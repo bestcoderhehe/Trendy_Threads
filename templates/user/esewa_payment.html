@@ -1,0 +1,75 @@
+{% extends 'components/base.html' %}
+{% block title %}eSewa Payment - Trendy Threads{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <!-- eSewa Header -->
+                <div class="card-header py-4 text-center" style="background:linear-gradient(135deg,#60c140,#3a9e24);">
+                    <h3 class="text-white fw-bold mb-0">
+                        <i class="bi bi-phone me-2"></i>eSewa Payment
+                    </h3>
+                    <p class="text-white-50 mb-0 small">Sandbox Environment</p>
+                </div>
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <div class="bg-light rounded-3 p-3 mb-3">
+                            <p class="text-muted mb-1 small">Amount to Pay</p>
+                            <h2 class="fw-bold text-success mb-0">NPR {{ "%.2f"|format(total * 130) }}</h2>
+                            <small class="text-muted">≈ ${{ "%.2f"|format(total) }}</small>
+                        </div>
+                        <span class="badge bg-warning text-dark">SANDBOX MODE - No real money</span>
+                    </div>
+
+                    <!-- eSewa Form Simulation -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">eSewa ID / Mobile</label>
+                        <input type="text" class="form-control" value="9841000001" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">eSewa Password</label>
+                        <input type="password" class="form-control" value="Nepal@123" id="esewaPassword">
+                        <div class="form-text text-muted">Sandbox credentials are pre-filled.</div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">OTP (Sandbox)</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Enter OTP" id="otpField">
+                            <button class="btn btn-outline-success" onclick="generateOTP()">Get OTP</button>
+                        </div>
+                        <div id="otpMessage" class="form-text text-success d-none">
+                            OTP sent! Use: <strong>123456</strong>
+                        </div>
+                    </div>
+
+                    <a href="{{ url_for('payment_success') }}" class="btn btn-success w-100 fw-semibold py-2 btn-lg" onclick="simulatePayment(this)">
+                        <i class="bi bi-check-circle me-2"></i>Pay NPR {{ "%.0f"|format(total * 130) }}
+                    </a>
+                    <a href="{{ url_for('cart') }}" class="btn btn-outline-secondary w-100 mt-2">
+                        <i class="bi bi-arrow-left me-2"></i>Cancel
+                    </a>
+                </div>
+                <div class="card-footer bg-light text-center py-3">
+                    <small class="text-muted">
+                        <i class="bi bi-shield-check text-success me-1"></i>
+                        This is a simulated eSewa sandbox payment. No real transaction occurs.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function generateOTP() {
+    document.getElementById('otpMessage').classList.remove('d-none');
+    document.getElementById('otpField').value = '123456';
+}
+function simulatePayment(btn) {
+    btn.innerHTML = '<div class="spinner-border spinner-border-sm me-2"></div>Processing Payment...';
+    btn.disabled = true;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'components/base.html' %}
+{% block title %}Register - Trendy Threads{% endblock %}
+{% block content %}
+<div class="auth-bg py-5" style="min-height:calc(100vh - 200px);background:linear-gradient(135deg,#1a1a2e,#16213e);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                    <div class="card-header bg-dark text-center py-4">
+                        <a href="{{ url_for('landing') }}" class="text-decoration-none">
+                            <h4 class="fw-bold text-white mb-0">
+                                <i class="bi bi-bag-heart-fill text-warning me-2"></i>Trendy<span class="text-warning">Threads</span>
+                            </h4>
+                        </a>
+                        <p class="text-muted mb-0 mt-1 small">Create your account</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold text-center mb-4">Sign Up for Free</h5>
+                        <form method="post" id="registerForm" novalidate>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Username</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-warning border-warning"><i class="bi bi-person text-dark"></i></span>
+                                    <input type="text" class="form-control" name="username" required placeholder="Choose a username" minlength="3">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-warning border-warning"><i class="bi bi-envelope text-dark"></i></span>
+                                    <input type="email" class="form-control" name="email" required placeholder="you@example.com">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-warning border-warning"><i class="bi bi-lock text-dark"></i></span>
+                                    <input type="password" class="form-control" name="password" required placeholder="Min 6 characters" id="regPwd" minlength="6">
+                                    <button class="btn btn-outline-secondary" type="button" onclick="togglePwd('regPwd',this)"><i class="bi bi-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Confirm Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-warning border-warning"><i class="bi bi-lock-fill text-dark"></i></span>
+                                    <input type="password" class="form-control" name="confirm_password" required placeholder="Repeat password" id="regConfirm">
+                                </div>
+                                <div class="form-text text-danger d-none" id="pwdMismatch">Passwords do not match.</div>
+                            </div>
+                            <button type="submit" class="btn btn-warning w-100 fw-semibold py-2">
+                                <i class="bi bi-person-plus me-2"></i>Create Account
+                            </button>
+                        </form>
+                        <p class="text-center mt-3 mb-0">Already have an account? <a href="{{ url_for('login') }}" class="text-warning fw-semibold">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function togglePwd(id, btn) {
+    const input = document.getElementById(id);
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') { input.type = 'text'; icon.className = 'bi bi-eye-slash'; }
+    else { input.type = 'password'; icon.className = 'bi bi-eye'; }
+}
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+    const pwd = document.getElementById('regPwd').value;
+    const confirm = document.getElementById('regConfirm').value;
+    const msg = document.getElementById('pwdMismatch');
+    if (pwd !== confirm) {
+        e.preventDefault();
+        msg.classList.remove('d-none');
+    } else {
+        msg.classList.add('d-none');
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends 'components/base.html' %}
+{% block title %}Checkout - Trendy Threads{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="fw-bold mb-4">Secure <span class="text-warning">Checkout</span></h2>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <!-- Shipping Info -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-geo-alt text-warning me-2"></i>Shipping Information</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">First Name</label>
+                            <input type="text" class="form-control" placeholder="John" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Last Name</label>
+                            <input type="text" class="form-control" placeholder="Doe" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Address</label>
+                            <input type="text" class="form-control" placeholder="123 Main Street" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">City</label>
+                            <input type="text" class="form-control" placeholder="City" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">State</label>
+                            <input type="text" class="form-control" placeholder="State">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">ZIP</label>
+                            <input type="text" class="form-control" placeholder="ZIP">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Phone</label>
+                            <input type="tel" class="form-control" placeholder="+1 555-000-0000">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-credit-card text-warning me-2"></i>Payment Method</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="payment" id="esewa" value="esewa" checked>
+                        <label class="form-check-label fw-semibold" for="esewa">
+                            <i class="bi bi-phone me-2 text-success"></i>eSewa (Sandbox)
+                            <span class="badge bg-success ms-2 small">Recommended</span>
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="payment" id="cod" value="cod">
+                        <label class="form-check-label fw-semibold" for="cod">
+                            <i class="bi bi-cash-coin me-2 text-warning"></i>Cash on Delivery
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm sticky-top" style="top:80px;">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-bag text-warning me-2"></i>Order Summary</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        {% for item in items %}
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center gap-2">
+                                    {% if item.product.image %}
+                                    <img src="{{ url_for('static', filename=item.product.image) }}" style="width:40px;height:40px;object-fit:cover;" class="rounded">
+                                    {% endif %}
+                                    <div>
+                                        <small class="fw-bold">{{ item.product.name }}</small><br>
+                                        <small class="text-muted">x{{ item.quantity }}</small>
+                                    </div>
+                                </div>
+                                <span class="fw-bold">${{ "%.2f"|format(item.subtotal) }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="card-footer bg-white p-4">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal</span>
+                        <span>${{ "%.2f"|format(total) }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Shipping</span>
+                        <span class="text-success">{% if total >= 50 %}Free{% else %}$5.00{% endif %}</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <strong class="fs-5">Total</strong>
+                        <strong class="fs-5 text-warning">${{ "%.2f"|format(total if total >= 50 else total + 5) }}</strong>
+                    </div>
+                    <form action="{{ url_for('esewa_payment') }}" method="post" id="paymentForm">
+                        <button type="submit" class="btn btn-warning w-100 fw-semibold py-2 btn-lg" id="placeOrderBtn">
+                            <i class="bi bi-lock me-2"></i>Place Order with eSewa
+                        </button>
+                    </form>
+                    <p class="text-muted text-center small mt-2">
+                        <i class="bi bi-shield-check text-success me-1"></i>Secure & encrypted checkout
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.querySelectorAll('input[name="payment"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        const btn = document.getElementById('placeOrderBtn');
+        if (this.value === 'esewa') {
+            btn.innerHTML = '<i class="bi bi-lock me-2"></i>Place Order with eSewa';
+        } else {
+            btn.innerHTML = '<i class="bi bi-cash me-2"></i>Place Order - Pay on Delivery';
+        }
+    });
+});
+</script>
+{% endblock %}

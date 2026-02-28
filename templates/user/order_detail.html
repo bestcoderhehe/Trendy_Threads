@@ -1,0 +1,92 @@
+{% extends 'components/base.html' %}
+{% block title %}Order #{{ order.id }} - Trendy Threads{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-3">{% include 'user/sidebar.html' %}</div>
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold mb-0">Order <span class="text-warning">#{{ order.id }}</span></h4>
+                <a href="{{ url_for('orders') }}" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Orders
+                </a>
+            </div>
+
+            <!-- Order Meta -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-sm-3">
+                            <small class="text-muted">Order Date</small>
+                            <p class="fw-bold mb-0">{{ order.created_at.strftime('%B %d, %Y') }}</p>
+                        </div>
+                        <div class="col-sm-3">
+                            <small class="text-muted">Order Status</small>
+                            <p class="mb-0">
+                                <span class="badge bg-{% if order.status == 'paid' %}success{% elif order.status == 'pending' %}warning text-dark{% elif order.status == 'shipped' %}info{% elif order.status == 'delivered' %}primary{% else %}danger{% endif %}">
+                                    {{ order.status|title }}
+                                </span>
+                            </p>
+                        </div>
+                        <div class="col-sm-3">
+                            <small class="text-muted">Total Amount</small>
+                            <p class="fw-bold mb-0 text-success fs-5">${{ "%.2f"|format(order.total_amount) }}</p>
+                        </div>
+                        <div class="col-sm-3">
+                            <small class="text-muted">Payment</small>
+                            <p class="fw-bold mb-0"><i class="bi bi-phone text-success me-1"></i>eSewa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Items -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="fw-bold mb-0">Order Items ({{ order.items|length }})</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Unit Price</th>
+                                    <th>Qty</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in order.items %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            {% if item.product.image %}
+                                            <img src="{{ url_for('static', filename=item.product.image) }}" style="width:50px;height:50px;object-fit:cover;" class="rounded">
+                                            {% endif %}
+                                            <div>
+                                                <span class="fw-bold">{{ item.product.name }}</span><br>
+                                                <small class="text-muted">{{ item.product.category.name }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>${{ "%.2f"|format(item.price) }}</td>
+                                    <td>{{ item.quantity }}</td>
+                                    <td><strong>${{ "%.2f"|format(item.price * item.quantity) }}</strong></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                            <tfoot class="table-light">
+                                <tr>
+                                    <td colspan="3" class="text-end fw-bold">Total:</td>
+                                    <td><strong class="text-warning fs-5">${{ "%.2f"|format(order.total_amount) }}</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

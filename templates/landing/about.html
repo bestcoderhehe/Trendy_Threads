@@ -1,0 +1,78 @@
+{% extends 'components/base.html' %}
+{% block title %}About Us - Trendy Threads{% endblock %}
+{% block content %}
+<div class="page-header py-5 bg-dark text-white text-center">
+    <div class="container">
+        <h1 class="fw-bold display-5">About <span class="text-warning">Us</span></h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{{ url_for('landing') }}" class="text-warning">Home</a></li>
+                <li class="breadcrumb-item active text-muted">About Us</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-4">Our <span class="text-warning">Story</span></h2>
+                <p class="text-muted">Trendy Threads was founded in 2018 with a simple mission: to make fashion accessible to everyone. We believe that great style shouldn't come at a premium price.</p>
+                <p class="text-muted">From our humble beginnings as a small boutique, we've grown into a full-fledged online fashion destination serving thousands of satisfied customers across the country.</p>
+                <p class="text-muted">We curate the best in contemporary fashion — from everyday essentials to statement pieces — ensuring you always look and feel your best.</p>
+                <a href="{{ url_for('products') }}" class="btn btn-warning px-5 fw-semibold mt-2">
+                    <i class="bi bi-bag me-2"></i>Shop Our Collection
+                </a>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="stat-card bg-warning text-dark p-4 rounded-3 text-center">
+                            <h2 class="fw-bold display-5">10K+</h2>
+                            <p class="mb-0 fw-semibold">Happy Customers</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-card bg-dark text-white p-4 rounded-3 text-center">
+                            <h2 class="fw-bold display-5 text-warning">500+</h2>
+                            <p class="mb-0 fw-semibold">Products</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-card bg-dark text-white p-4 rounded-3 text-center">
+                            <h2 class="fw-bold display-5 text-warning">6+</h2>
+                            <p class="mb-0 fw-semibold">Categories</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-card bg-warning text-dark p-4 rounded-3 text-center">
+                            <h2 class="fw-bold display-5">5★</h2>
+                            <p class="mb-0 fw-semibold">Avg. Rating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="fw-bold text-center mb-5">Meet Our <span class="text-warning">Team</span></h2>
+        <div class="row g-4 justify-content-center">
+            {% for member in [('Alex Johnson', 'CEO & Founder', 'person-badge'), ('Sarah Chen', 'Head of Design', 'palette'), ('Mike Davis', 'Operations Manager', 'gear')] %}
+            <div class="col-md-4">
+                <div class="team-card card border-0 shadow-sm text-center p-4">
+                    <div class="team-avatar bg-warning rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:80px;height:80px;">
+                        <i class="bi bi-{{ member[2] }} fs-2 text-dark"></i>
+                    </div>
+                    <h5 class="fw-bold">{{ member[0] }}</h5>
+                    <p class="text-muted">{{ member[1] }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

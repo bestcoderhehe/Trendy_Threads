@@ -1,0 +1,90 @@
+{% extends 'components/base.html' %}
+{% block title %}Contact - Trendy Threads{% endblock %}
+{% block content %}
+<div class="page-header py-5 bg-dark text-white text-center">
+    <div class="container">
+        <h1 class="fw-bold display-5">Contact <span class="text-warning">Us</span></h1>
+        <nav aria-label="breadcrumb"><ol class="breadcrumb justify-content-center">
+            <li class="breadcrumb-item"><a href="{{ url_for('landing') }}" class="text-warning">Home</a></li>
+            <li class="breadcrumb-item active text-muted">Contact</li>
+        </ol></nav>
+    </div>
+</div>
+<div class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-5">
+            <h3 class="fw-bold mb-4">Get In <span class="text-warning">Touch</span></h3>
+            <div class="d-flex mb-4">
+                <div class="flex-shrink-0 bg-warning rounded-circle d-flex align-items-center justify-content-center me-3" style="width:50px;height:50px;">
+                    <i class="bi bi-geo-alt text-dark fs-5"></i>
+                </div>
+                <div><h6 class="fw-bold">Address</h6><p class="text-muted mb-0">123 Fashion Street, Style City, SC 10001</p></div>
+            </div>
+            <div class="d-flex mb-4">
+                <div class="flex-shrink-0 bg-warning rounded-circle d-flex align-items-center justify-content-center me-3" style="width:50px;height:50px;">
+                    <i class="bi bi-telephone text-dark fs-5"></i>
+                </div>
+                <div><h6 class="fw-bold">Phone</h6><p class="text-muted mb-0">+1 (555) 123-4567</p></div>
+            </div>
+            <div class="d-flex mb-4">
+                <div class="flex-shrink-0 bg-warning rounded-circle d-flex align-items-center justify-content-center me-3" style="width:50px;height:50px;">
+                    <i class="bi bi-envelope text-dark fs-5"></i>
+                </div>
+                <div><h6 class="fw-bold">Email</h6><p class="text-muted mb-0">hello@trendythreads.com</p></div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm p-4">
+                <h4 class="fw-bold mb-4">Send Us a <span class="text-warning">Message</span></h4>
+                <form id="contactForm" onsubmit="submitContact(event)">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Your Name</label>
+                            <input type="text" class="form-control" required placeholder="John Doe">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email" class="form-control" required placeholder="john@example.com">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Subject</label>
+                            <input type="text" class="form-control" required placeholder="How can we help?">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Message</label>
+                            <textarea class="form-control" rows="5" required placeholder="Your message..."></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-warning w-100 fw-semibold">
+                                <i class="bi bi-send me-2"></i>Send Message
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Success Modal -->
+<div class="modal fade" id="contactSuccessModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0">
+            <div class="modal-body text-center p-4">
+                <i class="bi bi-check-circle-fill text-success fs-1 mb-3 d-block"></i>
+                <h5 class="fw-bold">Message Sent!</h5>
+                <p class="text-muted">We'll get back to you shortly.</p>
+                <button class="btn btn-warning w-100" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function submitContact(e) {
+    e.preventDefault();
+    new bootstrap.Modal(document.getElementById('contactSuccessModal')).show();
+    e.target.reset();
+}
+</script>
+{% endblock %}
